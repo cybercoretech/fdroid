@@ -7,7 +7,7 @@ AuthorEmail: dev@cybercoretech.net
 WebSite: https://github.com/cybercoretech/rewind-launcher
 SourceCode: https://github.com/cybercoretech/rewind-launcher
 IssueTracker: https://github.com/cybercoretech/rewind-launcher/issues
-Changelog: https://github.com/cybercoretech/rewind-launcher/blob/main/CHANGELOG.md
+Changelog: https://github.com/cybercoretech/rewind-launcher/blob/HEAD/CHANGELOG.md
 
 Name: Rewind
 Summary: A private, offline retro launcher with theme packs and pixel icons
@@ -22,3 +22,25 @@ Description: |-
   * Folders with style, notification badges, layout control
   * Backup and restore to the phone or any cloud app
   * No INTERNET permission, no ads, no trackers, no account
+
+RepoType: git
+Repo: https://github.com/cybercoretech/rewind-launcher.git
+
+Builds:
+  - versionName: 0.1.0-alpha
+    versionCode: 1
+    commit: 0.1.0-alpha
+    subdir: app
+    gradle:
+      - yes
+  - versionName: 0.1.0-beta.2
+    versionCode: 3
+    commit: 0.1.0-beta.2
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.1.0-beta.2
+CurrentVersionCode: 3
