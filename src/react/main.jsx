@@ -170,7 +170,7 @@ function TrustExplorer() {
   const item = apps.find((app) => app.id === appId);
   if (!item) return <div className="widget-card widget-loading">{state.state === 'offline' ? 'Package verification data is unavailable while the index is offline.' : 'Loading package verification data…'}</div>;
   const name = localized(item.pkg.metadata.name);
-  const apkUrl = new URL(`repo${item.version.file.name}`, location.href).href;
+  const apkUrl = new URL(`${REPO_URL}${item.version.file.name}`).href;
   const filename = item.version.file.name.split('/').pop();
   const sha = item.version.file.sha256;
   const signer = item.version.manifest.signer?.sha256?.[0] || 'Not present in index manifest';
