@@ -29,9 +29,13 @@ trap 'rm -rf "$tmp"' EXIT
 added=0
 while IFS=$'\t' read -r repo asset appid cert; do
   [[ -z "$repo" || "$repo" == \#* ]] && continue
-  tag=$(gh release view -R "cybercoretech/$repo" --json tagName --jq .tagName) || die "no release for $repo"
+  tag=$(gh release list -R "cybercoretech/$repo" --limit 100 --json tagName,publishedAt \
+    --jq 'sort_by(.publishedAt) | last.tagName') || die "no release for $repo"
+  [[ -n "$tag" ]] || die "no release for $repo"
   gh release download "$tag" -R "cybercoretech/$repo" -p "$asset" -p "$asset.sha256" -D "$tmp/$repo" --clobber
-  (cd "$tmp/$repo" && sha256sum --check --status "$asset.sha256") || die "$repo $tag: SHA-256 mismatch"
+  expected=$(awk 'NR == 1 { print $1 }' "$tmp/$repo/$asset.sha256")
+  actual=$(sha256sum "$tmp/$repo/$asset" | awk '{ print $1 }')
+  [[ "$expected" =~ ^[[:xdigit:]]{64}$ && "$actual" == "$expected" ]] || die "$repo $tag: SHA-256 mismatch"
   signers=$("$APKSIGNER" verify --print-certs "$tmp/$repo/$asset")
   got=$(sed -n 's/.*certificate SHA-256 digest: //p' <<<"$signers"); got=${got%%$'\n'*}
   [[ "$got" == "$cert" ]] || die "$repo $tag: signed by $got, expected $cert"
