@@ -1,0 +1,1 @@
+First preview release: List, Grid and Modules pages; four theme packs; 85 glyphs plus Retro 80s/90s icons; drawer as list, grid or Modules; folders, badges, layout settings; backup and restore. No INTERNET permission.
