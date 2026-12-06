@@ -35,7 +35,7 @@ Builds:
       - yes
   - versionName: 0.1.0-beta.2
     versionCode: 3
-    commit: bbfcde4
+    commit: 0.1.0-beta.2
     subdir: app
     gradle:
       - yes
