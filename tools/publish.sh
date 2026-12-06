@@ -21,7 +21,10 @@ die() { printf '✖ %s\n' "$*" >&2; exit 1; }
 say() { printf '▸ %s\n' "$*"; }
 
 cd "$(dirname "$0")/.."
-[[ -x "$FDROID" ]] || die "fdroidserver not found at $FDROID (python3 -m venv … && pip install fdroidserver)"
+if [[ "$FDROID" != */* ]]; then
+  FDROID="$(command -v "$FDROID" || true)"
+fi
+[[ -x "$FDROID" ]] || die "fdroidserver not found at ${FDROID:-${FDROID:-fdroid}} (python3 -m venv … && pip install fdroidserver)"
 [[ -r "$KEY_ENV" ]] || die "repo signing env not found: $KEY_ENV"
 
 tmp=$(mktemp -d)
