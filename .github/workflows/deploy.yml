@@ -71,7 +71,7 @@ jobs:
         run: npm ci
 
       - name: Build site
-        run: npm run build:react
+        run: npm run build:pages
 
       - name: Install Wrangler
         run: npm install --global wrangler@3.90.0
@@ -155,5 +155,5 @@ jobs:
           set -euo pipefail
 
           wrangler pages deploy ./dist \
-            --project-name fdroid-pages \
+            --project-name cybercore-fdroid \
             --branch main
