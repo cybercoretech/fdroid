@@ -27,9 +27,11 @@ cp -R vendor "$DIST_DIR/vendor"
 [[ ! -f icon.png ]] || cp icon.png "$DIST_DIR/"
 [[ ! -f icon.svg ]] || cp icon.svg "$DIST_DIR/"
 
-# The signed repository is served alongside the landing page so the page,
-# F-Droid clients, and repository metadata all use the same release snapshot.
-cp -R repo "$DIST_DIR/repo"
+# The signed repository metadata is served alongside the landing page. APK
+# binaries remain in R2 and GitHub Pages because Cloudflare Pages rejects files
+# larger than 25 MiB.
+mkdir -p "$DIST_DIR/repo"
+tar -C repo --exclude='*.apk' -cf - . | tar -C "$DIST_DIR/repo" -xf -
 
 # Verify essential output
 for file in \
