@@ -1,0 +1,24 @@
+Categories:
+  - Theming
+  - System
+License: GPL-3.0-only
+AuthorName: Cybercore Tech
+AuthorEmail: dev@cybercoretech.net
+WebSite: https://github.com/cybercoretech/rewind-launcher
+SourceCode: https://github.com/cybercoretech/rewind-launcher
+IssueTracker: https://github.com/cybercoretech/rewind-launcher/issues
+Changelog: https://github.com/cybercoretech/rewind-launcher/blob/main/CHANGELOG.md
+
+Name: Rewind
+Summary: A private, offline retro launcher with theme packs and pixel icons
+Description: |-
+  A home screen with a retro look and no internet access. Early preview
+  (alpha): back up your setup before updating.
+
+  * Mixed pages: a one-handed List page with a big clock and favourites, free-placement Grid pages, and a Modules page
+  * Four theme packs: Plain, Phosphor (green CRT), Neon Grid (synthwave) and Beveled (90s desktop)
+  * 85 original glyphs and every app themed, or Retro 80s/90s pixel icons, the system's icons or any installed icon pack
+  * A drawer three ways: A–Z list, grid, or Modules (your own categories)
+  * Folders with style, notification badges, layout control
+  * Backup and restore to the phone or any cloud app
+  * No INTERNET permission, no ads, no trackers, no account
