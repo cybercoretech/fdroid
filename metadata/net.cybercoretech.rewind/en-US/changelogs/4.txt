@@ -1,0 +1,3 @@
+First stable release of Rewind. Includes the complete beta.2 feature set:
+advanced layout options, hidden apps, configurable gestures, infinite scrolling,
+favourite icons, and rename/icon controls for Grid pages and folders.
