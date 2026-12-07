@@ -1,0 +1,6 @@
+Beta.2:
+
+* Added advanced layout options, hidden apps, configurable gestures and infinite scrolling.
+* Added favourite icons on the List page.
+* Added rename and per-app icon controls on Grid pages and inside folders.
+* Improved reproducible F-Droid builds.

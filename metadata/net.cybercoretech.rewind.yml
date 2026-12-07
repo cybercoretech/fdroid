@@ -12,8 +12,8 @@ Changelog: https://github.com/cybercoretech/rewind-launcher/blob/HEAD/CHANGELOG.
 Name: Rewind
 Summary: A private, offline retro launcher with theme packs and pixel icons
 Description: |-
-  A home screen with a retro look and no internet access. Early preview
-  (alpha): back up your setup before updating.
+  A home screen with a retro look and no internet access. Back up your setup
+  (Settings → Backup) before updating.
 
   * Mixed pages: a one-handed List page with a big clock and favourites, free-placement Grid pages, and a Modules page
   * Four theme packs: Plain, Phosphor (green CRT), Neon Grid (synthwave) and Beveled (90s desktop)
@@ -39,8 +39,14 @@ Builds:
     subdir: app
     gradle:
       - yes
+  - versionName: 0.1.0
+    versionCode: 4
+    commit: 0.1.0
+    subdir: app
+    gradle:
+      - yes
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 0.1.0-beta.2
-CurrentVersionCode: 3
+CurrentVersion: 0.1.0
+CurrentVersionCode: 4
