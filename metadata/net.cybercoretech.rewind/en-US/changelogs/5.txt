@@ -1,0 +1,6 @@
+Widgets, six new themes and more:
+
+* Android widgets on Grid, List and Modules pages.
+* Six Rewind widgets in your theme: flip, LCD and analog clocks, a battery, a cassette player and a pager. The clocks and battery also work on other launchers.
+* New themes: Memphis, Mall Rat, VHS, LCD Pocket, Arcade and Y2K Chrome. My themes lets you make your own.
+* Folder shapes, previews and colours; drag apps between pages and out of folders, with Undo.
