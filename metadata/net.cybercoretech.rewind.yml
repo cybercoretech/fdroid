@@ -16,10 +16,12 @@ Description: |-
   (Settings → Backup) before updating.
 
   * Mixed pages: a one-handed List page with a big clock and favourites, free-placement Grid pages, and a Modules page
-  * Four theme packs: Plain, Phosphor (green CRT), Neon Grid (synthwave) and Beveled (90s desktop)
+  * Ten themes: Plain, Phosphor, Neon Grid, Beveled, Memphis, Mall Rat, VHS, LCD Pocket, Arcade and Y2K Chrome, plus My themes to make your own
+  * Widgets on every page, and six drawn by Rewind in your theme: flip, LCD and analog clocks, a battery, a cassette player and a pager. The clocks and battery also work on other launchers
   * 85 original glyphs and every app themed, or Retro 80s/90s pixel icons, the system's icons or any installed icon pack
   * A drawer three ways: A–Z list, grid, or Modules (your own categories)
-  * Folders with style, notification badges, layout control
+  * Folders with 12 shapes, 8 previews and colours; drag apps between pages with Undo
+  * Notification badges and power-launcher layout control
   * Backup and restore to the phone or any cloud app
   * No INTERNET permission, no ads, no trackers, no account
 
@@ -45,8 +47,14 @@ Builds:
     subdir: app
     gradle:
       - yes
+  - versionName: 0.2.0
+    versionCode: 5
+    commit: 0.2.0
+    subdir: app
+    gradle:
+      - yes
 
 AutoUpdateMode: Version
 UpdateCheckMode: Tags
-CurrentVersion: 0.1.0
-CurrentVersionCode: 4
+CurrentVersion: 0.2.0
+CurrentVersionCode: 5
