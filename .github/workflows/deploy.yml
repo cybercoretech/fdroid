@@ -12,9 +12,16 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: fdroid-deploy
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write        # push the refreshed repo/ to a branch
+      pull-requests: write   # open the PR that brings it to main
 
     steps:
       - name: Checkout repository
@@ -67,6 +74,33 @@ jobs:
           FDROID_KEY_ENV: ${{ runner.temp }}/fdroid-index.env
           GH_TOKEN: ${{ github.token }}
         run: tools/publish.sh
+
+      # The refreshed index must reach main: GitHub Pages (the URL phones use)
+      # serves main, and the next push to main redeploys Cloudflare from it.
+      # Open a PR rather than writing to main directly.
+      - name: Open a PR with the refreshed index
+        if: ${{ github.event_name == 'repository_dispatch' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.client_payload.tag }}
+          VERSION: ${{ github.event.client_payload.version }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^[0-9A-Za-z._-]+$ ]] || { echo "::error::unexpected tag: $TAG"; exit 1; }
+          if ! git ls-files --others --exclude-standard -- repo | grep -q '\.apk$'; then
+            echo "No new APK; no PR needed."
+            exit 0
+          fi
+          branch="release/rewind-$TAG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -A repo
+          git commit -m "feat: publish Rewind ${VERSION:-$TAG}"
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --base main --head "$branch" \
+            --title "feat: publish Rewind ${VERSION:-$TAG}" \
+            --body "Refreshed signed index from the Rewind $TAG release (verified by tools/publish.sh in CI). Cloudflare already serves it; merge to put it on GitHub Pages and keep it on later deploys. Add metadata/net.cybercoretech.rewind/en-US/changelogs/<versionCode>.txt to this branch for release notes."
 
       - name: Install Node.js
         uses: actions/setup-node@v4
