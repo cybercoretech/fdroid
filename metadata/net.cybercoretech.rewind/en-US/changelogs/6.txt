@@ -1,0 +1,4 @@
+An About screen and readable List icons:
+
+* About, in the page menu under Settings: the version, links to the website, source, changelog, issues, privacy charter and this F-Droid repo, the contact email, and the font licences.
+* Icons on a List page now always read: glyphs that would fade into the page switch to the theme's text or accent colours, and dark pictures get a thin halo.
