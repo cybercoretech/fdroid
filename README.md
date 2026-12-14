@@ -18,6 +18,7 @@ Works with [F-Droid](https://f-droid.org/), Droid-ify and Neo Store.
 | App | Package | License | Links |
 |---|---|---|---|
 | 🛡️ **CyberAuth**: offline two-factor codes, encrypted on your phone | `dev.cybercore.cyberauth` | MIT | [Project site](https://cybercoretech.github.io/CyberAuth/) · [CyberAuth](https://github.com/cybercoretech/CyberAuth) |
+| 🔑 **CyberSSH**: SSH client that checks the server's key before your password | `dev.cybercore.cyberssh` | Apache-2.0 | [Project site](https://cybercoretech.github.io/CyberSSH/) · [CyberSSH](https://github.com/cybercoretech/CyberSSH) |
 | 🔐 **CyberVault**: offline password vault with Keysmith | `dev.cybercore.cybervault` | MIT | [cybervault-android-app](https://github.com/cybercoretech/cybervault-android-app) |
 | 🖼️ **Cybermeta**: see and strip photo metadata | `dev.cybercore.cybermeta` | MIT | [Android app](https://cybercoretech.github.io/cybermeta-android-app/) · [CLI](https://cybercoretech.github.io/cybermeta/) · [Android source](https://github.com/cybercoretech/cybermeta-android-app) · [CLI source](https://github.com/cybercoretech/cybermeta) |
 | 🖥️ **Cyberterm**: a GPU terminal running a local Android shell | `dev.cybercore.cyberterm` | MIT | [Android page](https://cybercoretech.github.io/cyberterm-android-app/) · [Cyberterm](https://cybercoretech.github.io/cyberterm/) · [Android source](https://github.com/cybercoretech/cyberterm-android-app) · [Engine source](https://github.com/cybercoretech/cyberterm) |
