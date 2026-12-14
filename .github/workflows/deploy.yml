@@ -68,6 +68,21 @@ jobs:
           } > "$RUNNER_TEMP/fdroid-index.env"
           chmod 600 "$RUNNER_TEMP/fdroid-index.env"
 
+      - name: Record the release in Rewind's listing
+        if: ${{ github.event_name == 'repository_dispatch' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.client_payload.tag }}
+          VERSION: ${{ github.event.client_payload.version }}
+          VERSION_CODE: ${{ github.event.client_payload.version_code }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${VERSION_CODE:-}" ]]; then
+            echo "::warning::no version_code in the dispatch; update metadata/net.cybercoretech.rewind.yml by hand"
+            exit 0
+          fi
+          tools/set_release.py net.cybercoretech.rewind "$VERSION" "$VERSION_CODE" "$TAG" cybercoretech/rewind-launcher
+
       - name: Refresh signed F-Droid index
         if: ${{ github.event_name == 'repository_dispatch' }}
         env:
@@ -95,12 +110,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git add -A repo
+          git add -A repo metadata
           git commit -m "feat: publish Rewind ${VERSION:-$TAG}"
           git push origin "HEAD:refs/heads/$branch"
           gh pr create --base main --head "$branch" \
             --title "feat: publish Rewind ${VERSION:-$TAG}" \
-            --body "Refreshed signed index from the Rewind $TAG release (verified by tools/publish.sh in CI). Cloudflare already serves it; merge to put it on GitHub Pages and keep it on later deploys. Add metadata/net.cybercoretech.rewind/en-US/changelogs/<versionCode>.txt to this branch for release notes."
+            --body "Refreshed signed index from the Rewind $TAG release (verified by tools/publish.sh in CI). Listing (build entry, current version, release notes) updated by tools/set_release.py. Cloudflare already serves it; merge to put it on GitHub Pages and keep it on later deploys."
 
       - name: Install Node.js
         uses: actions/setup-node@v4
