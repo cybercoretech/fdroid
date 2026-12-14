@@ -130,32 +130,6 @@
 
   // ---- detail dialog -------------------------------------------------------
   const dlg = $('#appDialog');
-  const openCyberSSH = () => {
-    const link = (href, text, cls = 'btn ghost') => el('a', { className: cls, href, target: '_blank', rel: 'noopener', textContent: text });
-    dlg.replaceChildren(el('div', { className: 'dlg' },
-      el('div', { className: 'dlg-head' },
-        el('img', { src: 'assets/cyberssh-blacksite-console.svg', alt: 'CyberSSH Blacksite Console logo', width: 92, height: 92 }),
-        el('div', {}, el('h2', { textContent: 'CyberSSH' }), el('p', { className: 'sum', textContent: '06 / Blacksite Console · Android SSH client' })),
-        el('button', { className: 'chip-btn dlg-close', type: 'button', textContent: 'CLOSE ✕', onclick: () => dlg.close() })),
-      el('div', { className: 'badges' },
-        el('span', { className: 'badge ver', textContent: 'PROJECT SPOTLIGHT' }),
-        el('span', { className: 'badge', textContent: 'ANDROID' }),
-        el('span', { className: 'badge', textContent: 'OPEN SOURCE' }),
-        el('span', { className: 'badge offline', textContent: 'NOT IN F-DROID INDEX' })),
-      desc('A focused Android SSH client with server fingerprint verification and an operator-controlled remote shell.\n\nReview a server’s host key before connecting, manage SSH identities, and work in a mobile terminal built for deliberate remote operations.\n\nCyberSSH is featured here as a Cybercore project. It is not currently distributed through this F-Droid repository.'),
-      el('section', { className: 'curl-install unavailable' },
-        el('span', { className: 'label', textContent: 'CURL INSTALL' }),
-        el('p', { textContent: 'No install command yet: CyberSSH has no published APK release and is not in this F-Droid index.' })),
-      el('div', { className: 'facts' },
-        el('div', { className: 'fact' }, el('span', { textContent: 'PROJECT' }), el('code', { textContent: 'Cybercore / Android Operations' })),
-        el('div', { className: 'fact' }, el('span', { textContent: 'SECURITY FOCUS' }), el('code', { textContent: 'SSH host-key verification' })),
-        el('div', { className: 'fact' }, el('span', { textContent: 'DISTRIBUTION' }), el('code', { textContent: 'Project page · not in this F-Droid index' }))),
-      el('div', { className: 'dlg-actions' },
-        link('https://cybercoretech.github.io/CyberSSH/', 'OPEN PROJECT SITE ↗', 'btn'),
-        link('https://github.com/cybercoretech/CyberSSH', 'SOURCE REPOSITORY ↗'))));
-    dlg.showModal();
-    window.cybercorePageScrollLock?.lock('app-details');
-  };
   const openApp = (id, p) => {
     const m = p.metadata, v = Object.values(p.versions).sort((a, b) => b.manifest.versionCode - a.manifest.versionCode)[0];
     const perms = permsOf(v), af = v.antiFeatures || {};
@@ -254,26 +228,6 @@
       const term = q.value.trim().toLowerCase();
       const shown = pkgs.filter((x) => (filter === 'All' || x.cats.includes(filter)) &&
         (!term || `${en(x.m.name)} ${en(x.m.summary)} ${x.id}`.toLowerCase().includes(term)));
-      const spotlightMatches = (!term || 'cyberssh blacksite console android ssh remote shell host key verification'.includes(term)) &&
-        (filter === 'All' || filter === 'Security' || filter === 'System');
-      const spotlight = spotlightMatches ? (() => {
-        const card = el('button', { className: 'app cyberssh-directory-card in', type: 'button', ariaLabel: 'CyberSSH: project details' },
-          el('div', { className: 'app-head' },
-            el('div', { className: 'app-icon' }, el('img', { src: 'assets/cyberssh-blacksite-console.svg', alt: '', width: 68, height: 68 })),
-            el('div', {}, el('h3', { textContent: 'CYBERSSH' }), el('p', { className: 'sum', textContent: 'Blacksite Console · Android SSH with host-key review and an operator-controlled remote shell.' }))),
-          el('div', { className: 'badges' },
-            el('span', { className: 'badge ver', textContent: 'PROJECT SPOTLIGHT' }),
-            el('span', { className: 'badge', textContent: 'ANDROID' }),
-            el('span', { className: 'badge', textContent: 'OPEN SOURCE' })),
-          el('div', { className: 'card-install unavailable' },
-            el('span', { className: 'label', textContent: 'CURL INSTALL' }),
-            el('p', { textContent: 'Unavailable: no published APK release or F-Droid package yet.' })),
-          el('div', { className: 'app-foot' },
-            el('span', { className: 'cyberssh-index-status', textContent: 'NOT IN F-DROID INDEX' }),
-            el('span', { textContent: 'VIEW DETAILS ↗' })));
-        card.addEventListener('click', () => { history.replaceState(null, '', '#project=cyberssh'); openCyberSSH(); });
-        return card;
-      })() : null;
       const appCards = shown.map((x, i) => {
         const perms = permsOf(x.v), af = x.v.antiFeatures || {};
         const installCommand = `curl -fL 'https://cybercoretech.github.io/fdroid/${REPO}${x.v.file.name}' -o '${x.id}.apk' && adb install -r '${x.id}.apk'`;
@@ -304,9 +258,8 @@
         tilt(card); io ? io.observe(card) : card.classList.add('in');
         return card;
       });
-      const cards = [...(spotlight ? [spotlight] : []), ...appCards];
+      const cards = appCards;
       grid.replaceChildren(...(cards.length ? cards : [el('p', { className: 'empty', textContent: 'NO APPS MATCH THAT FILTER.' })]));
-      if (spotlight) tilt(spotlight);
       // Re-filtering happens on screen: show the new cards right away.
       if (drawn) grid.querySelectorAll('.app').forEach((c) => { c.style.transitionDelay = '0s'; c.classList.add('in'); });
       drawn = true;
@@ -323,7 +276,8 @@
       el('span', { className: 'sum', textContent: `${mb(e.v.file.size)} MB · versionCode ${e.v.manifest.versionCode}` }))));
     // Deep links: #app=<package id> opens that app's details.
     const deep = () => {
-      if (location.hash === '#project=cyberssh') { openCyberSSH(); return; }
+      // The old CyberSSH spotlight link now opens its real listing.
+      if (location.hash === '#project=cyberssh') history.replaceState(null, '', '#app=dev.cybercore.cyberssh');
       const id = decodeURIComponent((location.hash.match(/^#app=(.+)$/) || [])[1] || ''); const x = pkgs.find((k) => k.id === id); if (x) openApp(x.id, x.p);
     };
     addEventListener('hashchange', deep); deep();
