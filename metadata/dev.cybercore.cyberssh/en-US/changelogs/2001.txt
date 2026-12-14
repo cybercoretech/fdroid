@@ -1,0 +1,1 @@
+Connecting works: 0.2.0 failed before the host-key step on every phone. The fingerprint shown on first contact is now in the standard OpenSSH format, so it matches `ssh-keygen -l` on your server. The home screen no longer describes features that aren't built yet.
