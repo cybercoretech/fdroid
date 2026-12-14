@@ -21,3 +21,19 @@ Description: |-
   * No screenshots, a self-clearing sensitive clipboard, and auto-lock
 
   There's no recovery if you forget the master password, by design.
+
+RepoType: git
+Repo: https://github.com/cybercoretech/cybervault-android-app.git
+
+Builds:
+  - versionName: 0.1.0
+    versionCode: 1000
+    commit: v0.1.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.1.0
+CurrentVersionCode: 1000

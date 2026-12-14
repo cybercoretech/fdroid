@@ -22,3 +22,19 @@ Description: |-
   * No root, account, analytics, or internet permission
 
   This app provides an Android shell, not a Linux distribution or package manager.
+
+RepoType: git
+Repo: https://github.com/cybercoretech/cyberterm-android-app.git
+
+Builds:
+  - versionName: 0.1.0
+    versionCode: 100
+    commit: v0.1.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.1.0
+CurrentVersionCode: 100
