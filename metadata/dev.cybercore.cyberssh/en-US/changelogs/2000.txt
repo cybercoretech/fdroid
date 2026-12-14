@@ -1,0 +1,1 @@
+First signed release (early access): connect to SSH servers with a password, check and pin the server's host key before the password is sent, and use a remote shell. Key login, saved profiles, SFTP and a full terminal are planned.
