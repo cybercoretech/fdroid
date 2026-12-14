@@ -23,3 +23,19 @@ Description: |-
 
   Early access: CyberAuth has not had an independent security audit. Keep your
   recovery codes and another sign-in method until you have tested a restore.
+
+RepoType: git
+Repo: https://github.com/cybercoretech/CyberAuth.git
+
+Builds:
+  - versionName: 0.1.0
+    versionCode: 1
+    commit: v0.1.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.1.0
+CurrentVersionCode: 1

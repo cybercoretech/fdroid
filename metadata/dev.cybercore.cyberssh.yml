@@ -1,0 +1,42 @@
+Categories:
+  - Connectivity
+  - System
+License: Apache-2.0
+AuthorName: Cybercore Tech
+AuthorEmail: dev@cybercoretech.net
+WebSite: https://cybercoretech.github.io/CyberSSH/
+SourceCode: https://github.com/cybercoretech/CyberSSH
+IssueTracker: https://github.com/cybercoretech/CyberSSH/issues
+Changelog: https://github.com/cybercoretech/CyberSSH/releases
+
+Name: CyberSSH
+Summary: SSH client that checks the server's key before your password
+Description: |-
+  An SSH client for your own servers. CyberSSH shows the server's SHA-256
+  host-key fingerprint on first contact, before the password is sent, then
+  pins it: a changed key is refused, never silently accepted.
+
+  * Password login to any SSH server, with host and port remembered
+  * Host keys pinned per host and port
+  * Remote shell; commands are sent only when you submit them
+  * Nothing backed up to the cloud; no account, analytics or ads
+
+  Early access: password login only, and the terminal is a line-oriented
+  shell view. Key login, saved profiles, SFTP and a full terminal are planned.
+  Keep another way into your servers.
+
+RepoType: git
+Repo: https://github.com/cybercoretech/CyberSSH.git
+
+Builds:
+  - versionName: 0.2.0
+    versionCode: 2000
+    commit: v0.2.0
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: 0.2.0
+CurrentVersionCode: 2000
