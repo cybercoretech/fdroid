@@ -1,0 +1,25 @@
+Categories:
+  - Security
+License: MIT
+AuthorName: Cybercore Tech
+AuthorEmail: dev@cybercoretech.net
+WebSite: https://cybercoretech.github.io/CyberAuth/
+SourceCode: https://github.com/cybercoretech/CyberAuth
+IssueTracker: https://github.com/cybercoretech/CyberAuth/issues
+Changelog: https://github.com/cybercoretech/CyberAuth/releases
+
+Name: CyberAuth
+Summary: Offline two-factor codes, encrypted on your phone
+Description: |-
+  An offline authenticator for TOTP two-factor codes. Codes are generated on
+  the device and your accounts never leave it unless you export a backup.
+
+  * RFC 6238 TOTP codes (SHA-1, SHA-256 and SHA-512) with a live countdown
+  * Add accounts by scanning a QR code, typing a Base32 key or pasting an otpauth:// link
+  * Accounts encrypted at rest with AES-256-GCM and an Android Keystore key
+  * Encrypted, passphrase-protected backups you can restore on another device
+  * No internet permission, account, analytics or cloud backup; the camera is
+    used only when you tap Scan QR
+
+  Early access: CyberAuth has not had an independent security audit. Keep your
+  recovery codes and another sign-in method until you have tested a restore.

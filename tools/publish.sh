@@ -35,8 +35,17 @@ while IFS=$'\t' read -r repo asset appid cert; do
   tag=$(gh release list -R "cybercoretech/$repo" --limit 100 --json tagName,publishedAt \
     --jq 'sort_by(.publishedAt) | last.tagName') || die "no release for $repo"
   [[ -n "$tag" ]] || die "no release for $repo"
-  gh release download "$tag" -R "cybercoretech/$repo" -p "$asset" -p "$asset.sha256" -D "$tmp/$repo" --clobber
-  expected=$(awk 'NR == 1 { print $1 }' "$tmp/$repo/$asset.sha256")
+  # Checksum comes from <asset>.sha256, or from SHA256SUMS when a release
+  # publishes one combined file instead.
+  # (gh succeeds if any pattern matches, so check which files actually arrived.)
+  gh release download "$tag" -R "cybercoretech/$repo" -p "$asset" -p "$asset.sha256" -p SHA256SUMS -D "$tmp/$repo" --clobber
+  if [[ -f "$tmp/$repo/$asset.sha256" ]]; then
+    expected=$(awk 'NR == 1 { print $1 }' "$tmp/$repo/$asset.sha256")
+  elif [[ -f "$tmp/$repo/SHA256SUMS" ]]; then
+    expected=$(awk -v f="$asset" '$2 == f || $2 == "*" f { print $1; exit }' "$tmp/$repo/SHA256SUMS")
+  else
+    die "$repo $tag: no $asset.sha256 or SHA256SUMS in the release"
+  fi
   actual=$(sha256sum "$tmp/$repo/$asset" | awk '{ print $1 }')
   [[ "$expected" =~ ^[[:xdigit:]]{64}$ && "$actual" == "$expected" ]] || die "$repo $tag: SHA-256 mismatch"
   signers=$("$APKSIGNER" verify --print-certs "$tmp/$repo/$asset")
