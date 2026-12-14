@@ -22,3 +22,5 @@ jobs:
       - run: npm run build:react
       - name: Ensure committed browser bundle is current
         run: test -s assets/fdroid-react.js && test -s assets/fdroid-react.css && git diff --exit-code -- assets/fdroid-react.js assets/fdroid-react.css
+      - name: Test tools/set_release.py
+        run: python3 -I tools/test_set_release.py
